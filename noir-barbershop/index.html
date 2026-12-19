@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="NOIR Barbershop — considered cuts, sharp details and a better grooming experience in Amman.">
+  <title>NOIR Barbershop | Amman</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #11110f;
+      --ink-soft: #191916;
+      --panel: #20201c;
+      --cream: #f4f0e8;
+      --muted: #a9a397;
+      --gold: #c4a36a;
+      --gold-light: #e0c28b;
+      --line: rgba(244,240,232,.13);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --arabic: "Cairo", Tahoma, sans-serif;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--ink); color: var(--cream); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body[dir="rtl"] { font-family: var(--arabic); }
+    body[dir="rtl"] .serif, body[dir="rtl"] h1, body[dir="rtl"] h2, body[dir="rtl"] h3 { font-family: var(--arabic); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-light); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    body[dir="rtl"] .eyebrow { letter-spacing: 0; }
+    body[dir="rtl"] .eyebrow::before { display: none; }
+    .section { padding: 112px 0; }
+    .section-heading { max-width: 660px; margin-bottom: 46px; }
+    .section-heading h2 { margin: 16px 0 13px; font: 600 clamp(36px, 5vw, 58px)/1.06 var(--serif); letter-spacing: -.035em; }
+    .section-heading p { max-width: 510px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    body[dir="rtl"] .section-heading p { line-height: 2; }
+    .gold { color: var(--gold-light); }
+    .btn { min-height: 50px; display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 0 23px; border: 1px solid var(--gold); background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: .25s ease; cursor: pointer; }
+    .btn:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--cream); border-color: rgba(244,240,232,.35); }
+    .btn-outline:hover { color: var(--ink); background: var(--cream); border-color: var(--cream); }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--gold-light); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid rgba(196,163,106,.5); padding-bottom: 7px; }
+
+    /* Navigation */
+    .site-header { position: absolute; z-index: 20; top: 0; left: 0; right: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .nav { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold-light); font: 600 20px var(--serif); }
+    .brand-name { display: flex; flex-direction: column; gap: 1px; }
+    .brand-name strong { font: 600 18px var(--serif); letter-spacing: .18em; }
+    .brand-name small { color: #bcb5a8; font-size: 8px; letter-spacing: .24em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); margin-inline-start: auto; }
+    .nav-links a { color: #e4ded3; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-btn, .menu-btn { color: var(--cream); border: 1px solid rgba(244,240,232,.3); background: transparent; cursor: pointer; }
+    .lang-btn { min-width: 45px; height: 38px; font-size: 11px; font-weight: 700; }
+    .nav-book { min-height: 40px; padding-inline: 17px; font-size: 10px; }
+    .menu-btn { display: none; width: 40px; height: 38px; font-size: 20px; }
+
+    /* Hero */
+    .hero { min-height: 740px; min-height: min(850px, 100svh); position: relative; display: flex; align-items: center; overflow: hidden; background: #171714; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,9,.93) 0%, rgba(10,10,9,.78) 43%, rgba(10,10,9,.28) 100%), linear-gradient(0deg, rgba(17,17,15,.65), transparent 45%); z-index: 1; }
+    .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; opacity: .82; }
+    .hero-content { position: relative; z-index: 2; padding-top: 90px; max-width: 680px; }
+    .hero h1 { margin: 22px 0 20px; font: 600 clamp(58px, 8.5vw, 108px)/.94 var(--serif); letter-spacing: -.055em; }
+    .hero h1 span { display: block; color: var(--gold-light); font-style: italic; }
+    .hero-copy { max-width: 450px; margin: 0 0 31px; color: #d0c9bd; font-size: 15px; line-height: 1.85; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 14px; margin-top: 66px; color: #cbc4b8; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-note::before { content: ""; width: 48px; height: 1px; background: var(--gold); }
+    .hero-stamp { position: absolute; z-index: 2; inset-inline-end: max(24px, calc((100vw - var(--max))/2)); bottom: 66px; width: 112px; height: 112px; display: grid; place-items: center; border: 1px solid rgba(224,194,139,.7); border-radius: 50%; color: var(--gold-light); text-align: center; transform: rotate(-12deg); }
+    .hero-stamp span { font: 500 12px/1.5 var(--serif); letter-spacing: .12em; text-transform: uppercase; }
+    body[dir="rtl"] .hero::before { background: linear-gradient(270deg, rgba(10,10,9,.93) 0%, rgba(10,10,9,.78) 43%, rgba(10,10,9,.28) 100%), linear-gradient(0deg, rgba(17,17,15,.65), transparent 45%); }
+    body[dir="rtl"] .hero h1 { letter-spacing: 0; line-height: 1.22; }
+    body[dir="rtl"] .hero-note { letter-spacing: 0; }
+
+    /* Intro strip */
+    .intro-strip { border-block: 1px solid var(--line); background: #171714; }
+    .strip-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .strip-item { min-height: 112px; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 20px; border-inline-end: 1px solid var(--line); }
+    .strip-item:last-child { border: 0; }
+    .strip-icon { color: var(--gold-light); font: 24px var(--serif); }
+    .strip-item strong { display: block; font: 500 15px var(--serif); }
+    .strip-item small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .service-card { position: relative; min-height: 390px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+    .service-card img { width: 100%; height: 230px; object-fit: cover; filter: saturate(.7); transition: transform .6s ease, filter .6s ease; }
+    .service-card:hover img { transform: scale(1.045); filter: saturate(1); }
+    .service-body { padding: 23px 24px 25px; }
+    .service-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .service-top h3 { margin: 0; font: 500 21px var(--serif); }
+    .price { color: var(--gold-light); font: 600 17px var(--serif); white-space: nowrap; }
+    .service-body p { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .service-footnote { margin-top: 19px; color: #827d73; font-size: 10px; }
+
+    /* About */
+    .about { background: #eae4d9; color: var(--ink); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(40px, 8vw, 110px); }
+    .about-image-wrap { position: relative; padding: 0 0 28px 28px; }
+    .about-image-wrap::before { content: ""; position: absolute; left: 0; bottom: 0; width: 72%; height: 72%; border: 1px solid #b7965d; }
+    .about-image { position: relative; z-index: 1; width: 100%; height: 510px; object-fit: cover; filter: saturate(.68); }
+    .about .eyebrow { color: #81663d; }
+    .about .eyebrow::before { background: #9b7b48; }
+    .about h2 { margin: 16px 0 22px; font: 600 clamp(39px,5vw,62px)/1.05 var(--serif); letter-spacing: -.04em; }
+    .about-copy { color: #5f5a50; font-size: 14px; line-height: 1.95; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; margin: 30px 0 32px; }
+    .about-point { border-top: 1px solid rgba(17,17,15,.2); padding-top: 13px; }
+    .about-point strong { display: block; font: 500 17px var(--serif); }
+    .about-point small { color: #777064; font-size: 10px; }
+    .about .btn { margin-top: 2px; }
+    body[dir="rtl"] .about-image-wrap { padding: 0 28px 28px 0; }
+    body[dir="rtl"] .about-image-wrap::before { left: auto; right: 0; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: 1.15fr .85fr .85fr; grid-template-rows: 210px 210px; gap: 12px; }
+    .gallery-grid img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72); transition: filter .4s, transform .6s; }
+    .gallery-grid figure { margin: 0; overflow: hidden; background: var(--panel); }
+    .gallery-grid figure:hover img { filter: saturate(1); transform: scale(1.04); }
+    .gallery-grid figure:first-child { grid-row: span 2; }
+
+    /* Booking */
+    .booking { background: #1a1a16; border-block: 1px solid var(--line); }
+    .booking-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(38px, 7vw, 95px); align-items: start; }
+    .booking-copy h2 { margin: 16px 0; font: 600 clamp(42px,5vw,62px)/1.05 var(--serif); letter-spacing: -.04em; }
+    .booking-copy p { max-width: 390px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .contact-detail { display: flex; gap: 14px; margin-top: 31px; align-items: flex-start; }
+    .contact-icon { width: 39px; height: 39px; display: grid; place-items: center; flex-shrink: 0; border: 1px solid rgba(196,163,106,.5); color: var(--gold-light); }
+    .contact-detail strong { display: block; font: 500 15px var(--serif); }
+    .contact-detail small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 32px; background: #22221e; border: 1px solid var(--line); }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #d4cec3; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    body[dir="rtl"] .field label { letter-spacing: 0; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid rgba(244,240,232,.16); border-radius: 0; outline: none; background: #181815; color: var(--cream); font-size: 13px; }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+    .field select option { background: #181815; }
+    .booking-form .btn { grid-column: 1 / -1; width: 100%; margin-top: 3px; }
+    .form-note { grid-column: 1 / -1; margin: -6px 0 0; color: #918b80; font-size: 10px; line-height: 1.6; }
+
+    /* Footer */
+    footer { padding: 32px 0; background: #10100e; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .footer-copy { color: #868176; font-size: 10px; line-height: 1.8; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { color: #c6beb1; font-size: 10px; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .demo-label { position: fixed; z-index: 30; bottom: 14px; left: 14px; padding: 8px 11px; background: rgba(196,163,106,.95); color: #151410; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 5px 24px rgba(0,0,0,.25); }
+    body[dir="rtl"] .demo-label { left: auto; right: 14px; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 10px; }
+      .nav-book { display: none; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid { gap: 42px; }
+      .about-image { height: 440px; }
+      .booking-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 36px, var(--max)); }
+      .section { padding: 78px 0; }
+      .site-header { background: rgba(17,17,15,.78); backdrop-filter: blur(14px); }
+      .nav { min-height: 72px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 23px; flex-direction: column; align-items: stretch; gap: 0; background: #171714; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
+      .nav-links a:last-child { border: 0; }
+      .hero { min-height: 770px; min-height: 94svh; align-items: flex-end; padding-bottom: 68px; }
+      .hero::before { background: linear-gradient(0deg, rgba(10,10,9,.96) 0%, rgba(10,10,9,.7) 48%, rgba(10,10,9,.18) 100%); }
+      .hero-content { padding-top: 140px; }
+      .hero h1 { font-size: clamp(56px, 16vw, 82px); }
+      .hero-copy { font-size: 13px; }
+      .hero-note { margin-top: 38px; font-size: 9px; }
+      .hero-stamp { width: 82px; height: 82px; top: 105px; bottom: auto; inset-inline-end: 20px; }
+      .hero-stamp span { font-size: 9px; }
+      .strip-grid { grid-template-columns: 1fr; }
+      .strip-item { min-height: 77px; justify-content: flex-start; border-inline-end: 0; border-bottom: 1px solid var(--line); padding-inline: 5px; }
+      .strip-item:last-child { border-bottom: 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; }
+      .service-card img { height: 220px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image-wrap { order: 2; max-width: 520px; }
+      .about-image { height: 390px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 155px; }
+      .gallery-grid figure:first-child { grid-row: auto; grid-column: 1 / -1; }
+      .booking-form { grid-template-columns: 1fr; padding: 23px 18px; }
+      .field.full, .booking-form .btn, .form-note { grid-column: auto; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="NOIR Barbershop home">
+        <span class="brand-mark">N.</span>
+        <span class="brand-name"><strong>NOIR</strong><small>BARBER STUDIO</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#about" data-i18n="navAbout">Our story</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#booking" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="languageToggle" type="button" aria-label="Switch language">عربي</button>
+        <a class="btn nav-book" href="#booking" data-i18n="bookNow">Book now</a>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=88" alt="Warm, carefully designed barbershop interior" fetchpriority="high">
+      <div class="container hero-content">
+        <span class="eyebrow" data-i18n="heroEyebrow">Amman · Since 2024</span>
+        <h1 id="heroTitle" data-i18n="heroTitle">The art of<br><span>a sharper you.</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">More than a haircut. A considered experience built around good craft, personal style and the details that make the difference.</p>
+        <div class="hero-buttons">
+          <a class="btn" href="#booking" data-i18n="heroBook">Book your chair <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="#services" data-i18n="heroExplore">Explore services</a>
+        </div>
+        <div class="hero-note" data-i18n="heroNote">Good cuts. Better confidence.</div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span data-i18n="stamp">DETAIL<br>IS EVERYTHING</span></div>
+    </section>
+
+    <section class="intro-strip" aria-label="Our approach">
+      <div class="container strip-grid">
+        <div class="strip-item"><span class="strip-icon">✳</span><span><strong data-i18n="strip1Title">Considered craft</strong><small data-i18n="strip1Text">Precision in every detail</small></span></div>
+        <div class="strip-item"><span class="strip-icon">◈</span><span><strong data-i18n="strip2Title">Your kind of style</strong><small data-i18n="strip2Text">A cut that feels like you</small></span></div>
+        <div class="strip-item"><span class="strip-icon">⌁</span><span><strong data-i18n="strip3Title">Time well spent</strong><small data-i18n="strip3Text">A moment to reset</small></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="servicesEyebrow">The menu</span>
+          <h2 data-i18n="servicesTitle">Good grooming.<br><span class="gold">No shortcuts.</span></h2>
+          <p data-i18n="servicesCopy">From a clean, classic cut to the finishing touches, every service starts with what works for you.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85" alt="Barber carefully shaping a haircut" loading="lazy">
+            <div class="service-body"><div class="service-top"><h3 data-i18n="service1">Signature haircut</h3><span class="price">8 JD</span></div><p data-i18n="service1Text">A tailored cut, finished with care and attention to your style.</p></div>
+          </article>
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85" alt="Professional barber tools arranged on a counter" loading="lazy">
+            <div class="service-body"><div class="service-top"><h3 data-i18n="service2">Beard design</h3><span class="price">5 JD</span></div><p data-i18n="service2Text">Clean lines, balanced shape and a finish that feels considered.</p></div>
+          </article>
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85" alt="Barber giving a client a fresh fade" loading="lazy">
+            <div class="service-body"><div class="service-top"><h3 data-i18n="service3">Cut &amp; beard</h3><span class="price">12 JD</span></div><p data-i18n="service3Text">The complete refresh: haircut and beard, brought together.</p></div>
+          </article>
+        </div>
+        <p class="service-footnote" data-i18n="priceNote">Sample prices for this portfolio demo. Confirm actual prices with the business before publishing.</p>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-image-wrap">
+          <img class="about-image" src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1100&q=85" alt="Barber at work in a classic barbershop" loading="lazy">
+        </div>
+        <div>
+          <span class="eyebrow" data-i18n="aboutEyebrow">A little about NOIR</span>
+          <h2 data-i18n="aboutTitle">Made for the<br>way you show up.</h2>
+          <p class="about-copy" data-i18n="aboutCopy">We believe a great barbershop is built on more than a great haircut. It is the welcome, the conversation, the craft and the confidence you take with you when you leave. NOIR is a space to slow down, find your style and leave feeling like yourself.</p>
+          <div class="about-points">
+            <div class="about-point"><strong data-i18n="point1Title">Personal approach</strong><small data-i18n="point1Text">Your style comes first</small></div>
+            <div class="about-point"><strong data-i18n="point2Title">Thoughtful detail</strong><small data-i18n="point2Text">Care from start to finish</small></div>
+          </div>
+          <a class="btn" href="#booking" data-i18n="aboutCta">Come by NOIR <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="galleryEyebrow">Inside the studio</span>
+          <h2 data-i18n="galleryTitle">The details<br><span class="gold">speak for themselves.</span></h2>
+          <p data-i18n="galleryCopy">A look at the craft, the space and the small things that make the experience.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85" alt="Barbershop studio interior" loading="lazy"></figure>
+          <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=85" alt="Haircut in progress" loading="lazy"></figure>
+          <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=85" alt="Barber equipment" loading="lazy"></figure>
+          <figure><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=85" alt="Fresh haircut detail" loading="lazy"></figure>
+          <figure><img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=800&q=85" alt="Barber working with a client" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <span class="eyebrow" data-i18n="bookingEyebrow">Make it yours</span>
+          <h2 data-i18n="bookingTitle">Your chair<br><span class="gold">is waiting.</span></h2>
+          <p data-i18n="bookingCopy">Choose your service and preferred time. Send your request on WhatsApp and our team will confirm your appointment.</p>
+          <div class="contact-detail"><span class="contact-icon">⌖</span><span><strong data-i18n="locationTitle">Find the studio</strong><small data-i18n="locationText">Sample address · Abdoun, Amman, Jordan</small></span></div>
+          <div class="contact-detail"><span class="contact-icon">◷</span><span><strong data-i18n="hoursTitle">Opening hours</strong><small data-i18n="hoursText">Sat–Thu · 10:00 AM – 10:00 PM<br>Friday · 2:00 PM – 10:00 PM</small></span></div>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div class="field"><label for="customerName" data-i18n="nameLabel">Your name</label><input id="customerName" name="name" type="text" autocomplete="name" placeholder="e.g. Ahmad" data-i18n-placeholder="namePlaceholder" required></div>
+          <div class="field"><label for="customerPhone" data-i18n="phoneLabel">Your phone</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="07X XXX XXXX" required></div>
+          <div class="field full"><label for="serviceChoice" data-i18n="chooseService">Choose a service</label><select id="serviceChoice" name="service" required><option value="" data-i18n="selectPlaceholder">Select a service</option><option value="Signature haircut" data-i18n="option1">Signature haircut — 8 JD</option><option value="Beard design" data-i18n="option2">Beard design — 5 JD</option><option value="Cut & beard" data-i18n="option3">Cut & beard — 12 JD</option></select></div>
+          <div class="field"><label for="preferredDate" data-i18n="dateLabel">Preferred date</label><input id="preferredDate" name="date" type="date" required></div>
+          <div class="field"><label for="preferredTime" data-i18n="timeLabel">Preferred time</label><select id="preferredTime" name="time" required><option value="" data-i18n="timePlaceholder">Choose a time</option><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option><option>8:00 PM</option></select></div>
+          <div class="field full"><label for="extraNotes" data-i18n="notesLabel">Anything we should know? (optional)</label><textarea id="extraNotes" name="notes" placeholder="Your preferred barber or style..." data-i18n-placeholder="notesPlaceholder"></textarea></div>
+          <button class="btn" type="submit"><span data-i18n="sendBooking">Send booking request</span> <span aria-hidden="true">↗</span></button>
+          <p class="form-note" data-i18n="formNote">This demo sends your request to WhatsApp. Your appointment is not confirmed until the shop replies.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark">N.</span><span class="brand-name"><strong>NOIR</strong><small>BARBER STUDIO</small></span></a>
+      <p class="footer-copy" data-i18n="footerCopy">© 2026 NOIR Barbershop. Portfolio demonstration — sample business details.</p>
+      <div class="footer-links"><a href="#services" data-i18n="navServices">Services</a><a href="#booking" data-i18n="navContact">Contact</a><a href="#top" data-i18n="backTop">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="demo-label" data-i18n="demoLabel">Portfolio demo · replace details</div>
+
+  <script>
+    // EDIT THIS NUMBER before using the booking form for a real business.
+    // Use the country code + number, digits only. Example Jordan format: 9627XXXXXXXX
+    const WHATSAPP_NUMBER = "9627XXXXXXXX";
+
+    const translations = {
+      en: {
+        navServices:"Services", navAbout:"Our story", navGallery:"Gallery", navContact:"Contact", bookNow:"Book now",
+        heroEyebrow:"Amman · Since 2024", heroTitle:'The art of<br><span>a sharper you.</span>', heroCopy:"More than a haircut. A considered experience built around good craft, personal style and the details that make the difference.", heroBook:"Book your chair", heroExplore:"Explore services", heroNote:"Good cuts. Better confidence.", stamp:"DETAIL<br>IS EVERYTHING",
+        strip1Title:"Considered craft", strip1Text:"Precision in every detail", strip2Title:"Your kind of style", strip2Text:"A cut that feels like you", strip3Title:"Time well spent", strip3Text:"A moment to reset",
+        servicesEyebrow:"The menu", servicesTitle:'Good grooming.<br><span class="gold">No shortcuts.</span>', servicesCopy:"From a clean, classic cut to the finishing touches, every service starts with what works for you.", service1:"Signature haircut", service1Text:"A tailored cut, finished with care and attention to your style.", service2:"Beard design", service2Text:"Clean lines, balanced shape and a finish that feels considered.", service3:"Cut & beard", service3Text:"The complete refresh: haircut and beard, brought together.", priceNote:"Sample prices for this portfolio demo. Confirm actual prices with the business before publishing.",
+        aboutEyebrow:"A little about NOIR", aboutTitle:"Made for the<br>way you show up.", aboutCopy:"We believe a great barbershop is built on more than a great haircut. It is the welcome, the conversation, the craft and the confidence you take with you when you leave. NOIR is a space to slow down, find your style and leave feeling like yourself.", point1Title:"Personal approach", point1Text:"Your style comes first", point2Title:"Thoughtful detail", point2Text:"Care from start to finish", aboutCta:"Come by NOIR",
+        galleryEyebrow:"Inside the studio", galleryTitle:'The details<br><span class="gold">speak for themselves.</span>', galleryCopy:"A look at the craft, the space and the small things that make the experience.",
+        bookingEyebrow:"Make it yours", bookingTitle:'Your chair<br><span class="gold">is waiting.</span>', bookingCopy:"Choose your service and preferred time. Send your request on WhatsApp and our team will confirm your appointment.", locationTitle:"Find the studio", locationText:"Sample address · Abdoun, Amman, Jordan", hoursTitle:"Opening hours", hoursText:"Sat–Thu · 10:00 AM – 10:00 PM<br>Friday · 2:00 PM – 10:00 PM", nameLabel:"Your name", namePlaceholder:"e.g. Ahmad", phoneLabel:"Your phone", chooseService:"Choose a service", selectPlaceholder:"Select a service", option1:"Signature haircut — 8 JD", option2:"Beard design — 5 JD", option3:"Cut & beard — 12 JD", dateLabel:"Preferred date", timeLabel:"Preferred time", timePlaceholder:"Choose a time", notesLabel:"Anything we should know? (optional)", notesPlaceholder:"Your preferred barber or style...", sendBooking:"Send booking request", formNote:"This demo sends your request to WhatsApp. Your appointment is not confirmed until the shop replies.", footerCopy:"© 2026 NOIR Barbershop. Portfolio demonstration — sample business details.", backTop:"Back to top ↑", demoLabel:"Portfolio demo · replace details", invalidWhatsApp:"Before using bookings, replace the placeholder WhatsApp number in index.html with the real shop number (country code + number, digits only)."
+      },
+      ar: {
+        navServices:"الخدمات", navAbout:"قصتنا", navGallery:"معرض الصور", navContact:"تواصل معنا", bookNow:"احجز الآن",
+        heroEyebrow:"عمّان · منذ 2024", heroTitle:'فنّ الإطلالة<br><span>الأكثر أناقة.</span>', heroCopy:"أكثر من مجرد قصة شعر. تجربة تهتم بالحرفية والأسلوب الشخصي والتفاصيل الصغيرة التي تصنع الفرق.", heroBook:"احجز موعدك", heroExplore:"اكتشف الخدمات", heroNote:"قصة متقنة. وثقة أكبر.", stamp:"التفاصيل<br>تصنع الفرق",
+        strip1Title:"حرفية باهتمام", strip1Text:"دقة في كل التفاصيل", strip2Title:"أسلوب يشبهك", strip2Text:"قصة تناسب شخصيتك", strip3Title:"وقت تستحقه", strip3Text:"لحظة لتجدد إطلالتك",
+        servicesEyebrow:"قائمة الخدمات", servicesTitle:'عناية متقنة.<br><span class="gold">بلا اختصارات.</span>', servicesCopy:"من القصة الكلاسيكية إلى اللمسات الأخيرة، نبدأ دائماً بما يناسبك.", service1:"قصة شعر مميزة", service1Text:"قصة مصممة لك، مع عناية بالتفاصيل والأسلوب الذي يناسبك.", service2:"تنسيق اللحية", service2Text:"خطوط مرتبة وتناسق أنيق ولمسة نهائية متقنة.", service3:"قصة شعر ولحية", service3Text:"تجديد متكامل يجمع بين قصة الشعر وتنسيق اللحية.", priceNote:"الأسعار المعروضة تجريبية لهذا النموذج. يرجى تأكيد الأسعار الفعلية قبل النشر.",
+        aboutEyebrow:"نبذة عن NOIR", aboutTitle:"مصمم لإطلالتك<br>كما تحبها.", aboutCopy:"نؤمن أن صالون الحلاقة المميز لا يقوم على قصة شعر رائعة فقط، بل على حسن الاستقبال والحوار والحرفية والثقة التي تأخذها معك بعد المغادرة. NOIR مساحة لتستمتع بوقتك وتجد أسلوبك وتغادر بإطلالة تعبّر عنك.", point1Title:"اهتمام شخصي", point1Text:"أسلوبك يأتي أولاً", point2Title:"عناية بالتفاصيل", point2Text:"اهتمام من البداية للنهاية", aboutCta:"زر NOIR",
+        galleryEyebrow:"داخل الصالون", galleryTitle:'التفاصيل<br><span class="gold">تتحدث عن نفسها.</span>', galleryCopy:"لمحة عن الحرفية والمكان والتفاصيل الصغيرة التي تصنع التجربة.",
+        bookingEyebrow:"اجعلها تجربتك", bookingTitle:'كرسيك<br><span class="gold">بانتظارك.</span>', bookingCopy:"اختر الخدمة والوقت المناسب لك. أرسل طلبك عبر واتساب وسنؤكد موعدك.", locationTitle:"موقع الصالون", locationText:"عنوان تجريبي · عبدون، عمّان، الأردن", hoursTitle:"ساعات العمل", hoursText:"السبت–الخميس · 10 صباحاً – 10 مساءً<br>الجمعة · 2 ظهراً – 10 مساءً", nameLabel:"اسمك", namePlaceholder:"مثال: أحمد", phoneLabel:"رقم هاتفك", chooseService:"اختر الخدمة", selectPlaceholder:"اختر الخدمة", option1:"قصة شعر مميزة — 8 دنانير", option2:"تنسيق اللحية — 5 دنانير", option3:"قصة شعر ولحية — 12 ديناراً", dateLabel:"التاريخ المفضل", timeLabel:"الوقت المفضل", timePlaceholder:"اختر الوقت", notesLabel:"هل هناك تفاصيل أخرى؟ (اختياري)", notesPlaceholder:"الحلاق أو الأسلوب المفضل...", sendBooking:"أرسل طلب الحجز", formNote:"يرسل هذا النموذج طلبك إلى واتساب. لا يتأكد الموعد حتى يرد الصالون.", footerCopy:"© 2026 NOIR Barbershop. نموذج لملف الأعمال — بيانات تجريبية.", backTop:"العودة للأعلى ↑", demoLabel:"نموذج تجريبي · استبدل البيانات", invalidWhatsApp:"قبل تفعيل الحجوزات، استبدل رقم واتساب التجريبي في ملف index.html برقم الصالون الحقيقي مع رمز الدولة، أرقام فقط."
+      }
+    };
+
+    let currentLanguage = "en";
+    const langButton = document.getElementById("languageToggle");
+    const menuButton = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      const isArabic = language === "ar";
+      document.documentElement.lang = language;
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.body.dir = isArabic ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.getAttribute("data-i18n");
+        if (translations[language][key] !== undefined) element.innerHTML = translations[language][key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        const key = element.getAttribute("data-i18n-placeholder");
+        if (translations[language][key] !== undefined) element.placeholder = translations[language][key];
+      });
+      langButton.textContent = isArabic ? "EN" : "عربي";
+      langButton.setAttribute("aria-label", isArabic ? "Switch to English" : "التبديل إلى العربية");
+      document.title = isArabic ? "NOIR | صالون حلاقة في عمّان" : "NOIR Barbershop | Amman";
+    }
+
+    langButton.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "ar" : "en"));
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    }));
+
+    const dateInput = document.getElementById("preferredDate");
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.min = localToday;
+
+    document.getElementById("bookingForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+        alert(translations[currentLanguage].invalidWhatsApp);
+        return;
+      }
+      const form = new FormData(event.currentTarget);
+      const details = {
+        name: form.get("name"), phone: form.get("phone"), service: document.getElementById("serviceChoice").selectedOptions[0].text,
+        date: form.get("date"), time: form.get("time"), notes: form.get("notes") || "—"
+      };
+      const message = currentLanguage === "ar"
+        ? `مرحباً NOIR، أود طلب حجز:\nالاسم: ${details.name}\nالهاتف: ${details.phone}\nالخدمة: ${details.service}\nالتاريخ: ${details.date}\nالوقت: ${details.time}\nملاحظات: ${details.notes}`
+        : `Hello NOIR, I'd like to request an appointment:\nName: ${details.name}\nPhone: ${details.phone}\nService: ${details.service}\nDate: ${details.date}\nTime: ${details.time}\nNotes: ${details.notes}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
